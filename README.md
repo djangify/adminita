@@ -115,7 +115,16 @@ That's it! Your Django admin should now have the Adminita theme applied.
 
 Don't want to edit your settings by hand? Open **[INSTALL-WITH-AI.md](INSTALL-WITH-AI.md)**, copy everything in it, paste it into your AI coding assistant (Claude Code, Codex, Cursor or similar) and say: *"Follow these instructions and add Adminita to my Django project."* It checks for conflicts first (another admin theme, your own `admin/base.html`), makes the smallest change that works, and shows you what it changed. As with everything here, you use it at your own risk, so work on a copy of your project that is under Git or backed up. A normal chat window can't edit your files, but it can still tell you which lines to add if you paste in your `settings.py`.
 
-## 🆕 What's New in 0.2.2
+## 🆕 What's New in 0.2.3
+
+- **Hide the menu.** The menu button in the top bar now works on computers as well as phones. Tap it to hide the sidebar, tap again to bring it back. On a computer your choice is remembered.
+
+```bash
+pip install --upgrade adminita
+python manage.py collectstatic --noinput
+```
+
+## What's New in 0.2.2
 
 - **Collapsible sidebar.** Each section (Shop, Blog, Authentication and so on) now folds and opens. The section you are on is always open, and the others remember how you left them in your browser. Works on desktop and phone.
 - **Expand all / Collapse all** links at the top of the sidebar.

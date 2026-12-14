@@ -17,7 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const sidebarToggle = document.getElementById('sidebar-toggle');
   const sidebar = document.getElementById('sidebar');
   const sidebarOverlay = document.getElementById('sidebar-overlay');
-  const mainContent = document.getElementById('main-content');
+
+  function markExpanded() {
+    if (!sidebarToggle) return;
+    const open = window.innerWidth < 768
+      ? !sidebar.classList.contains('-translate-x-full')
+      : !html.classList.contains('sb-hidden');
+    sidebarToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
 
   function toggleSidebar() {
     const isMobile = window.innerWidth < 768;
@@ -27,18 +34,14 @@ document.addEventListener("DOMContentLoaded", () => {
       sidebar.classList.toggle('-translate-x-full');
       sidebarOverlay.classList.toggle('hidden');
     } else {
-      // Desktop: toggle sidebar width and main content margin
-      const isHidden = sidebar.classList.contains('md:-translate-x-full');
-
-      if (isHidden) {
-        sidebar.classList.remove('md:-translate-x-full');
-        mainContent.classList.add('md:ml-64');
-      } else {
-        sidebar.classList.add('md:-translate-x-full');
-        mainContent.classList.remove('md:ml-64');
-      }
+      // Desktop: hide or show (adminita-sidebar.css) and remember the choice
+      const isHidden = html.classList.toggle('sb-hidden');
+      localStorage.setItem('adminita-sidebar-hidden', isHidden ? '1' : '0');
     }
+    markExpanded();
   }
+
+  markExpanded();
 
   if (sidebarToggle) {
     sidebarToggle.addEventListener('click', toggleSidebar);

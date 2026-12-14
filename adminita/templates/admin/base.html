@@ -42,7 +42,13 @@
         }
     </script>
     {% endblock %}
-    
+    <script>
+        // Menu hidden on a computer: applied before the page draws, so it never flashes open
+        if (localStorage.getItem('adminita-sidebar-hidden') === '1') {
+            document.documentElement.classList.add('sb-hidden');
+        }
+    </script>
+
     {% block extrastyle %}{% endblock %}
     {% block extra_head %}{% endblock %}
 </head>
@@ -107,8 +113,8 @@
                 <header class="h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6 sticky top-0 z-20">
                     
                     <div class="flex items-center space-x-4">
-                        <!-- Mobile menu button - hidden on desktop -->
-                        <button id="sidebar-toggle" type="button" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors md:hidden">
+                        <!-- Menu button: shows and hides the sidebar -->
+                        <button id="sidebar-toggle" type="button" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer" title="{% translate 'Show or hide menu' %}" aria-label="{% translate 'Show or hide menu' %}" aria-controls="sidebar">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                             </svg>

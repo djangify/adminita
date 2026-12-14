@@ -36,3 +36,9 @@
 #sidebar .adminita-sb-controls button { cursor: pointer; background: none; border: 0; padding: 0; color: inherit; }
 #sidebar .adminita-sb-controls button:hover { text-decoration: underline; }
 .dark #sidebar .adminita-sb-controls { color: #9ca3af; }
+
+/* Menu hidden with the top-bar button (computers only; phones slide it over the page). */
+@media (min-width: 768px) {
+  html.sb-hidden #sidebar { translate: -100% 0; visibility: hidden; }
+  html.sb-hidden #main-content { margin-left: 0; }
+}
