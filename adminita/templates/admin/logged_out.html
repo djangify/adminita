@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% trans 'Logged out' %} | {{ site_title }}</title>
-    <link rel="stylesheet" href="{% static 'adminita/adminita-tailwind.css' %}">
+    <link rel="stylesheet" href="{% static 'adminita/adminita-tailwind.css' %}?v=0.2.4">
     
     {# Dark mode initialization #}
     <script>
@@ -98,8 +98,8 @@
         </a>
     </footer>
 
-    <script src="{% static 'adminita/adminita-tailwind.js' %}"></script>
-    <script src="{% static 'adminita/adminita-autosave.js' %}"></script>
+    <script src="{% static 'adminita/adminita-tailwind.js' %}?v=0.2.4"></script>
+    <script src="{% static 'adminita/adminita-autosave.js' %}?v=0.2.4"></script>
     <script>window.adminitaClearAutosave();</script>
 </body>
 </html>
