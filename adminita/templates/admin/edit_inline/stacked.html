@@ -23,7 +23,7 @@
     
     <div class="inline-header flex items-center justify-between px-4 py-3 bg-gray-100 dark:bg-gray-700 border-t border-gray-200">
       <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleInlineCollapse(this.parentElement)">
-        <svg class="collapse-icon w-4 h-4 text-gray-500 transform transition-transform duration-200 rotate-180" 
+        <svg class="collapse-icon w-4 h-4 text-gray-500 transform transition-transform duration-200{% if not inline_admin_form.form.errors %} rotate-180{% endif %}" 
              fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
         </svg>
@@ -39,7 +39,7 @@
       {% endif %}
     </div>
     
-    <div class="inline-content px-4 py-4" style="display: none;">
+    <div class="inline-content px-4 py-4"{% if not inline_admin_form.form.errors %} style="display: none;"{% endif %}>
       {# Hidden fields - CRITICAL for saving #}
       {% if inline_admin_form.pk_field %}{{ inline_admin_form.pk_field.field }}{% endif %}
       {% if inline_admin_form.fk_field %}{{ inline_admin_form.fk_field.field }}{% endif %}
@@ -50,6 +50,9 @@
       {% endif %}
       
       {% for fieldset in inline_admin_form %}
+        {% if fieldset.description %}
+        <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">{{ fieldset.description|safe }}</p>
+        {% endif %}
         {% for line in fieldset %}
           {% for field in line %}
             {% if not field.field.is_hidden %}
@@ -65,6 +68,12 @@
                 {% if field.field.errors %}
                 <div class="text-red-600 text-sm mt-1">{{ field.field.errors }}</div>
                 {% endif %}
+              {% endif %}
+              {# Help text: a readonly field keeps it in a different place #}
+              {% if field.is_readonly %}
+                {% if field.help_text %}<p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{{ field.help_text|safe }}</p>{% endif %}
+              {% elif field.field.help_text %}
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{{ field.field.help_text|safe }}</p>
               {% endif %}
             </div>
             {% endif %}

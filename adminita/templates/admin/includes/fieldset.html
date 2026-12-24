@@ -18,6 +18,11 @@
         {{ fieldset.description|safe }}
     </p>
     {% endif %}
+    {% elif fieldset.description %}
+    {# No name means no heading to click, so the description is always shown #}
+    <p class="px-6 pt-6 text-sm text-gray-600 dark:text-gray-400">
+        {{ fieldset.description|safe }}
+    </p>
     {% endif %}
     
     {# Fieldset Content #}
