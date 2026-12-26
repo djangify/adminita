@@ -97,8 +97,8 @@
 .inline-group .add-row ~ .add-row {
   display: none !important;
 }
-.inline-related .delete,
-.inline-deletelink {
+.inline-related:not(.tabular) .delete,
+.inline-group[data-inline-type="stacked"] .inline-deletelink {
   display: none !important;
 }
 .add-row a {

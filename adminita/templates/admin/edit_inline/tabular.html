@@ -24,8 +24,8 @@
     </div>
     {% endif %}
     
-    {# Table Container #}
-    <div class="tabular-container overflow-x-auto">
+    {# Table Container. Django's inlines.js looks for "tabular inline-related" to add and remove rows. #}
+    <div class="tabular inline-related tabular-container overflow-x-auto">
       <table class="w-full min-w-full divide-y divide-gray-200 dark:divide-gray-700">
         
         {# Table Header #}

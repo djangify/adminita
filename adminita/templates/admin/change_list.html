@@ -278,11 +278,11 @@
                 </span>
                 {% if cl.multi_page %}
                 <nav class="flex items-center space-x-1">
-                    {% if cl.page_num > 0 %}
+                    {% if cl.page_num > 1 %}
                     <a href="?{% for k,v in cl.params.items %}{% if k != 'p' %}{{ k }}={{ v }}&{% endif %}{% endfor %}p={{ cl.page_num|add:'-1' }}" class="px-3 py-1 text-sm border rounded hover:bg-gray-50 dark:hover:bg-gray-700">{% trans 'Previous' %}</a>
                     {% endif %}
-                    <span class="px-3 py-1 text-sm">{% blocktrans with page=cl.page_num|add:1 pages=cl.paginator.num_pages %}{{ page }}/{{ pages }}{% endblocktrans %}</span>
-                    {% if cl.page_num < cl.paginator.num_pages|add:"-1" %}
+                    <span class="px-3 py-1 text-sm">{% blocktrans with page=cl.page_num pages=cl.paginator.num_pages %}{{ page }}/{{ pages }}{% endblocktrans %}</span>
+                    {% if cl.page_num < cl.paginator.num_pages %}
                     <a href="?{% for k,v in cl.params.items %}{% if k != 'p' %}{{ k }}={{ v }}&{% endif %}{% endfor %}p={{ cl.page_num|add:1 }}" class="px-3 py-1 text-sm border rounded hover:bg-gray-50 dark:hover:bg-gray-700">{% trans 'Next' %}</a>
                     {% endif %}
                 </nav>

@@ -122,6 +122,9 @@ Don't want to edit your settings by hand? Open **[INSTALL-WITH-AI.md](INSTALL-WI
 - **Readable date and time pickers.** Django 6.1 opens the calendar and clock over a dimmed page. They now have a solid background in light and dark mode.
 - **Pop-up forms pass on where they were opened from,** so Django 6.1 can put a newly added item in the right group of the list.
 - **Inline forms show more.** They now print each field's help text and the section's note, and a stacked item opens by itself when it holds an error.
+- **Security fix: delete pages.** The list of related items is now escaped. Before, text saved in a related record could run as code when someone opened the delete page. Upgrading is recommended. The list is also indented, so you can see what belongs to what.
+- **Every page of a long list can be reached.** The Next link stopped one page early and the page number was one too high.
+- **"Add another" on table-style inlines.** Tabular inlines now have the link to add rows, and a link to remove a row you have not saved yet.
 - No settings and no template changes are needed.
 
 ## What's New in 0.2.4

@@ -60,3 +60,12 @@ def test_date_and_time_popups_have_a_solid_background():
     css = (root / "adminita" / "static" / "adminita" / "action-fix.css").read_text("utf-8")
     rule = re.search(r"\.calendarbox\.module,\s*\.clockbox\.module \{([^}]*)\}", css)
     assert rule and "background-color: white" in rule[1]
+
+
+def test_tabular_inline_matches_what_djangos_script_looks_for():
+    """Without these classes Django adds no "Add another" link."""
+    source = get_template("admin/edit_inline/tabular.html").template.source
+    assert re.search(r'class="tabular inline-related[^"]*">\s*<table', source)
+    # The stacked form's style must not hide the tabular form's Delete column.
+    stacked = get_template("admin/edit_inline/stacked.html").template.source
+    assert ".inline-related:not(.tabular) .delete" in stacked

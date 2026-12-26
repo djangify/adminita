@@ -120,3 +120,44 @@
   background-color: rgb(59, 130, 246);
   color: white;
 }
+
+/* List of what will be deleted, with related items indented below their parent */
+.deleted-objects li {
+  margin-left: 1.25rem;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+
+.deleted-objects li::marker {
+  content: "\2715\00a0\00a0";
+  color: rgb(239, 68, 68);
+}
+
+/* Table-style inlines: "Add another" is a plain link, as in the stacked form */
+.tabular .add-row td {
+  padding: 0.75rem;
+}
+
+.tabular .add-row a {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(37, 99, 235);
+}
+
+.tabular .add-row a::before {
+  content: "+";
+  font-size: 1.25rem;
+  margin-right: 0.25rem;
+}
+
+.dark .tabular .add-row a {
+  color: rgb(96, 165, 250);
+}
+
+.tabular .add-row a:hover {
+  text-decoration: underline;
+}

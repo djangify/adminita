@@ -99,3 +99,45 @@ def test_edit_page_without_actions_has_no_action_bar(admin_client):
 def test_popup_form_passes_on_the_page_that_opened_it(admin_client):
     html = admin_client.get("/admin/auth/group/add/?_popup=1&_source_model=auth.user")
     assert '<input type="hidden" name="_source_model" value="auth.user">' in html.content.decode()
+
+
+@pytest.mark.parametrize("page", ["one", "selected"])
+def test_delete_pages_escape_text_saved_in_related_records(admin_client, monkeypatch, page):
+    """A record with no admin page is listed as plain text, which must be escaped."""
+    from django.contrib import admin
+    from django.contrib.auth.models import Group
+
+    group = Group.objects.create(name="Editors")
+    related = ["Group: Editors", ["Note: <script>alert(1)</script>", ["Reply: deeper"]]]
+    monkeypatch.setattr(
+        admin.site._registry[Group],
+        "get_deleted_objects",
+        lambda objs, request: (related, {"group": 1}, set(), []),
+    )
+    if page == "one":
+        response = admin_client.get(f"/admin/auth/group/{group.pk}/delete/")
+    else:
+        data = {"action": "delete_selected", "_selected_action": group.pk}
+        response = admin_client.post("/admin/auth/group/", data)
+    html = response.content.decode()
+    assert "<script>alert(1)" not in html
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+    assert "Reply: deeper" in html
+    assert "[&#x27;" not in html and "['" not in html
+
+
+def test_every_page_of_a_long_list_can_be_reached(admin_client, monkeypatch):
+    from django.contrib import admin
+    from django.contrib.auth.models import Group
+
+    monkeypatch.setattr(admin.site._registry[Group], "list_per_page", 2)
+    Group.objects.bulk_create(Group(name=f"Group {n}") for n in range(5))
+
+    def links(number):
+        html = admin_client.get(f"/admin/auth/group/?p={number}").content.decode()
+        shown = re.search(r">\s*(\d+/\d+)\s*<", html)[1]
+        return shown, re.findall(r'p=(\d+)"[^>]*>\s*(Previous|Next)', html)
+
+    assert links(1) == ("1/3", [("2", "Next")])
+    assert links(2) == ("2/3", [("1", "Previous"), ("3", "Next")])
+    assert links(3) == ("3/3", [("2", "Previous")])
