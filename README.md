@@ -115,7 +115,17 @@ That's it! Your Django admin should now have the Adminita theme applied.
 
 Don't want to edit your settings by hand? Open **[INSTALL-WITH-AI.md](INSTALL-WITH-AI.md)**, copy everything in it, paste it into your AI coding assistant (Claude Code, Codex, Cursor or similar) and say: *"Follow these instructions and add Adminita to my Django project."* It checks for conflicts first (another admin theme, your own `admin/base.html`), makes the smallest change that works, and shows you what it changed. As with everything here, you use it at your own risk, so work on a copy of your project that is under Git or backed up. A normal chat window can't edit your files, but it can still tell you which lines to add if you paste in your `settings.py`.
 
-## 🆕 What's New in 0.2.5
+## 🆕 What's New in 0.2.6
+
+Read the release post: [Adminita 0.2.6: Django 6.1 Support and Safer Delete Pages](https://adminita.todiane.com/blog/adminita-026-django-61-and-safer-delete-pages/). It covers 0.2.5 and 0.2.6 together.
+
+- **The right reason when a delete is refused.** The messages for "you do not have permission" and "something else depends on this" were the wrong way round. The Go back link on that page was broken and now returns to the list.
+- **Deleting from a pop-up closes the pop-up** and updates the form behind it.
+- **Changing another user's password.** The page now has a heading and a proper button.
+- **Browser tab titles.** Every admin page now has a title in its tab.
+- No settings and no template changes are needed.
+
+## What's New in 0.2.5
 
 - **Django 6.1 support.** Adminita is now tested on Django 5.2, 6.0 and 6.1.
 - **Actions on the edit page.** Django 6.1 can offer an action on a single item's page as well as on the list. Adminita now shows them, above the form.
@@ -428,7 +438,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) f
 
 Having trouble? Here are some ways to get help:
 
-- 📖 Check the [documentation](https://adminita.todiane.com/infopages/docs)
+- 📖 Check the [documentation](https://adminita.todiane.com/docs/)
 - 🐛 [Open an issue](https://github.com/djangify/adminita/issues/new)
 - 💡 [Start a discussion](https://github.com/djangify/adminita/discussions)
 

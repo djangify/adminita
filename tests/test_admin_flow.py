@@ -141,3 +141,61 @@ def test_every_page_of_a_long_list_can_be_reached(admin_client, monkeypatch):
     assert links(1) == ("1/3", [("2", "Next")])
     assert links(2) == ("2/3", [("1", "Previous"), ("3", "Next")])
     assert links(3) == ("3/3", [("2", "Previous")])
+
+
+def _refused_delete(admin_client, monkeypatch, perms, protected, query=""):
+    from django.contrib import admin
+    from django.contrib.auth.models import Group
+
+    group = Group.objects.create(name="Editors")
+    monkeypatch.setattr(
+        admin.site._registry[Group],
+        "get_deleted_objects",
+        lambda objs, request: (["Group: Editors"], {"group": 1}, perms, protected),
+    )
+    url = f"/admin/auth/group/{group.pk}/delete/{query}"
+    return admin_client.get(url).content.decode()
+
+
+def test_refused_delete_gives_the_right_reason(admin_client, monkeypatch):
+    no_permission = _refused_delete(admin_client, monkeypatch, {"note"}, [])
+    assert "have permission to delete the following types" in no_permission
+    assert "would require deleting the following protected" not in no_permission
+
+
+def test_protected_delete_gives_the_right_reason_and_a_way_back(admin_client, monkeypatch):
+    in_use = _refused_delete(admin_client, monkeypatch, set(), ["Note: in use"])
+    assert "would require deleting the following protected" in in_use
+    assert "have permission to delete the following types" not in in_use
+    assert re.search(r'<a href="/admin/auth/group/"[^>]*>\s*Go back', in_use)
+
+
+def test_delete_in_a_popup_stays_a_popup(admin_client, monkeypatch):
+    html = _refused_delete(admin_client, monkeypatch, set(), [], "?_popup=1&_to_field=id")
+    assert '<input type="hidden" name="_popup" value="1">' in html
+    assert '<input type="hidden" name="_to_field" value="id">' in html
+
+
+def test_deleting_in_a_popup_closes_the_popup(admin_client):
+    from django.contrib.auth.models import Group
+
+    group = Group.objects.create(name="Editors")
+    url = f"/admin/auth/group/{group.pk}/delete/?_popup=1&_to_field=id"
+    html = admin_client.get(url).content.decode()
+    form = html[html.index("Are you sure") :]
+    fields = dict(re.findall(r'<input type="hidden" name="([^"]+)" value="([^"]*)"', form))
+    response = admin_client.post(url.split("?")[0], fields)
+    assert "admin/popup_response.html" in [t.name for t in response.templates]
+    assert not Group.objects.filter(pk=group.pk).exists()
+
+
+def test_changing_another_users_password_shows_a_title(admin_client, django_user_model):
+    user = django_user_model.objects.create_user("sam", password="pw-12345-test")
+    html = admin_client.get(f"/admin/auth/user/{user.pk}/password/").content.decode()
+    assert re.search(r"<h1[^>]*>\s*Change password: sam\s*</h1>", html)
+
+
+def test_pages_have_a_browser_tab_title(admin_client):
+    for url in ("/admin/", "/admin/auth/group/", "/admin/auth/group/add/"):
+        title = re.search(r"<title>(.*?)</title>", admin_client.get(url).content.decode())[1]
+        assert title.strip(" |"), url

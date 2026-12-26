@@ -39,7 +39,7 @@
             {% if perms_lacking %}
             <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6">
                 <p class="text-sm text-yellow-800 dark:text-yellow-200">
-                    {% blocktrans %}Deleting the {{ object_name }} would require deleting the following protected related objects:{% endblocktrans %}
+                    {% blocktrans %}Deleting the {{ object_name }} would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:{% endblocktrans %}
                 </p>
                 <ul class="mt-2 text-sm text-yellow-700 dark:text-yellow-300">
                     {% for obj in perms_lacking %}
@@ -52,7 +52,7 @@
             {% if protected %}
             <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6">
                 <p class="text-sm text-yellow-800 dark:text-yellow-200">
-                    {% blocktrans %}Deleting the {{ object_name }} would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:{% endblocktrans %}
+                    {% blocktrans %}Deleting the {{ object_name }} would require deleting the following protected related objects:{% endblocktrans %}
                 </p>
                 <ul class="mt-2 text-sm text-yellow-700 dark:text-yellow-300">
                     {% for obj in protected %}
@@ -65,13 +65,15 @@
             <!-- Action Buttons -->
             {% if perms_lacking or protected %}
             <div class="flex items-center justify-end">
-                <a href="{{ opts|admin_urlname:'changelist'|admin_urlquote }}" class="inline-flex items-center px-4 py-2.5 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium transition-colors">
+                <a href="{% url opts|admin_urlname:'changelist' %}" class="inline-flex items-center px-4 py-2.5 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium transition-colors">
                     {% trans "Go back" %}
                 </a>
             </div>
             {% else %}
             <form method="post">
                 {% csrf_token %}
+                {% if is_popup %}<input type="hidden" name="{{ is_popup_var }}" value="1">{% endif %}
+                {% if to_field %}<input type="hidden" name="{{ to_field_var }}" value="{{ to_field }}">{% endif %}
                 <div class="flex items-center justify-end space-x-3">
                     <a href="{% url opts|admin_urlname:'changelist' %}" class="inline-flex items-center px-4 py-2.5 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium transition-colors">
                         {% trans "No, take me back" %}

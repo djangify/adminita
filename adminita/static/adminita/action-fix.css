@@ -161,3 +161,37 @@
 .tabular .add-row a:hover {
   text-decoration: underline;
 }
+
+/* Pages Adminita has no template for (such as changing another user's password)
+   use Django's own markup inside this theme. */
+#sidebar #site-name {
+  display: flex;
+  align-items: center;
+  height: 4rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid rgb(229, 231, 235);
+  font-weight: 600;
+}
+
+.dark #sidebar #site-name {
+  border-color: rgb(55, 65, 81);
+}
+
+.submit-row {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.submit-row input[type="submit"] {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: rgb(37, 99, 235);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.submit-row input[type="submit"]:hover {
+  background-color: rgb(29, 78, 216);
+}
