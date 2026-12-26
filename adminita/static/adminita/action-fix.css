@@ -101,3 +101,22 @@
   background-repeat: no-repeat;
   background-size: 14px;
 }
+
+/* Calendar and clock pop-ups. Django colours them with variables Adminita doesn't
+   define, which leaves them see-through. Django 6.1 opens them over a dimmed page,
+   so without a solid background they can't be read. */
+.calendarbox.module,
+.clockbox.module {
+  background-color: white;
+  color: rgb(31, 41, 55);
+}
+
+.clockbox.module .timelist a {
+  color: rgb(31, 41, 55);
+}
+
+.clockbox.module .timelist a:hover,
+.clockbox.module .timelist a:focus {
+  background-color: rgb(59, 130, 246);
+  color: white;
+}

@@ -7,7 +7,7 @@ A modern, beautiful Django admin theme built with Tailwind CSS v4. Transform you
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Django](https://img.shields.io/badge/django-5.2%20to%206.0-green.svg)
+![Django](https://img.shields.io/badge/django-5.2%20to%206.1-green.svg)
 ![Tailwind CSS](https://img.shields.io/badge/tailwind-v4-38bdf8.svg)
 ![PyPI](https://img.shields.io/pypi/v/adminita.svg)
 
@@ -115,7 +115,16 @@ That's it! Your Django admin should now have the Adminita theme applied.
 
 Don't want to edit your settings by hand? Open **[INSTALL-WITH-AI.md](INSTALL-WITH-AI.md)**, copy everything in it, paste it into your AI coding assistant (Claude Code, Codex, Cursor or similar) and say: *"Follow these instructions and add Adminita to my Django project."* It checks for conflicts first (another admin theme, your own `admin/base.html`), makes the smallest change that works, and shows you what it changed. As with everything here, you use it at your own risk, so work on a copy of your project that is under Git or backed up. A normal chat window can't edit your files, but it can still tell you which lines to add if you paste in your `settings.py`.
 
-## 🆕 What's New in 0.2.4
+## 🆕 What's New in 0.2.5
+
+- **Django 6.1 support.** Adminita is now tested on Django 5.2, 6.0 and 6.1.
+- **Actions on the edit page.** Django 6.1 can offer an action on a single item's page as well as on the list. Adminita now shows them, above the form.
+- **Readable date and time pickers.** Django 6.1 opens the calendar and clock over a dimmed page. They now have a solid background in light and dark mode.
+- **Pop-up forms pass on where they were opened from,** so Django 6.1 can put a newly added item in the right group of the list.
+- **Inline forms show more.** They now print each field's help text and the section's note, and a stacked item opens by itself when it holds an error.
+- No settings and no template changes are needed.
+
+## What's New in 0.2.4
 
 - **Upgrades show up straight away.** The theme's CSS and JavaScript addresses now carry the version number, so a browser that cached the old files fetches the new ones. This fixes the menu button from 0.2.3 doing only half its job on sites that cache static files for a long time.
 
@@ -375,8 +384,8 @@ We especially need help with:
 
 ## 📦 Requirements
 
-- Python 3.10+ (3.12+ for Django 6.0)
-- Django 5.2 or 6.0 (older releases are end-of-life and no longer supported)
+- Python 3.10+ (3.12+ for Django 6.0 and 6.1)
+- Django 5.2, 6.0 or 6.1 (older releases are end-of-life and no longer supported)
 - Node.js (for building CSS during development)
 - npm (for managing Tailwind CSS)
 
@@ -425,6 +434,7 @@ Having trouble? Here are some ways to get help:
 - [x] Publish to PyPI
 - [x] Fix dark mode toggle functionality
 - [x] Django 6.0 support
+- [x] Django 6.1 support
 - [ ] Add more customization options
 - [ ] Create additional color themes
 - [ ] Improve accessibility (ARIA labels, keyboard navigation)

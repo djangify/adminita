@@ -52,3 +52,11 @@ def test_theme_files_carry_the_release_version():
         )
     assert refs
     assert all(ref.startswith(f"?v={version}") for ref in refs), refs
+
+
+def test_date_and_time_popups_have_a_solid_background():
+    """Django 6.1 opens them over a dimmed page; see-through, they can't be read."""
+    root = Path(__file__).resolve().parent.parent
+    css = (root / "adminita" / "static" / "adminita" / "action-fix.css").read_text("utf-8")
+    rule = re.search(r"\.calendarbox\.module,\s*\.clockbox\.module \{([^}]*)\}", css)
+    assert rule and "background-color: white" in rule[1]

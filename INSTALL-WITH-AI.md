@@ -48,8 +48,8 @@ If the user does not agree, stop and change nothing.
 
 ## Requirements
 
-- Python 3.10 or newer (3.12 or newer for Django 6.0)
-- Django **5.2 or newer** (the project's automated tests cover 5.2 and 6.0). Django 4.2, 5.0 and 5.1 are end-of-life and not supported.
+- Python 3.10 or newer (3.12 or newer for Django 6.0 and 6.1)
+- Django **5.2 or newer** (the project's automated tests cover 5.2, 6.0 and 6.1). Django 4.2, 5.0 and 5.1 are end-of-life and not supported.
 - Node.js is **not** needed just to use Adminita. It is only needed to rebuild the CSS (see Optional below).
 
 ## Steps

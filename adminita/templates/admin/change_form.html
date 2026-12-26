@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% load i18n admin_urls static admin_modify %}
+{% load i18n l10n admin_urls static admin_modify %}
 
 {% block breadcrumbs %}
 {% endblock %}
@@ -33,10 +33,20 @@
     </div>
     {% endif %}
 
+    {# Django 6.1+: actions offered on this page. A form of their own, so Enter in a field still saves. #}
+    {% if action_form and change and not is_popup %}
+    <form method="post" id="change-form-actions" class="mb-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="{{ action_checkbox_name }}" value="{{ original.pk|unlocalize }}">
+        {% include "admin/change_form_actions.html" %}
+    </form>
+    {% endif %}
+
     <form method="post" id="{{ opts.model_name }}_form" enctype="multipart/form-data" class="space-y-6">
     {% csrf_token %}
     {% if is_popup %}<input type="hidden" name="_popup" value="1">{% endif %}
     {% if to_field %}<input type="hidden" name="_to_field" value="{{ to_field }}">{% endif %}
+    {% if source_model %}<input type="hidden" name="{{ source_model_var }}" value="{{ source_model }}">{% endif %}
     
     {# Form Errors #}
     {% if errors %}
@@ -129,5 +139,5 @@
     });
     </script>
 
-    <script src="{% static 'adminita/adminita-autosave.js' %}?v=0.2.4"></script>
+    <script src="{% static 'adminita/adminita-autosave.js' %}?v=0.2.5"></script>
 {% endblock %}

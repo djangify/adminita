@@ -1,3 +1,6 @@
+import re
+
+import django
 import pytest
 from django.contrib.auth import get_user_model
 
@@ -50,3 +53,49 @@ def test_help_text_is_shown_in_both_kinds_of_inline(admin_client, rf, django_use
         assert "Pick only one please" in html, base.__name__
         if base is admin.StackedInline:
             assert "About these boxes" in html
+
+
+@pytest.mark.skipif(django.VERSION < (6, 1), reason="Edit page actions arrived in Django 6.1")
+def test_edit_page_shows_its_actions_and_runs_them(admin_client, monkeypatch):
+    from django.contrib import admin
+    from django.contrib.admin.options import ActionLocation
+    from django.contrib.auth.models import Group
+
+    ran_on = []
+
+    @admin.action(description="Mark as checked")
+    def mark_checked(modeladmin, request, queryset):
+        ran_on.extend(queryset.values_list("name", flat=True))
+
+    mark_checked.locations = [ActionLocation.CHANGE_FORM]
+    group_admin = admin.site._registry[Group]
+    monkeypatch.setattr(group_admin, "actions", [mark_checked])
+    group = Group.objects.create(name="Editors")
+    Group.objects.create(name="Others")
+    url = f"/admin/auth/group/{group.pk}/change/"
+
+    html = admin_client.get(url).content.decode()
+    assert "Mark as checked" in html
+    # A separate form, closed before the edit form, so Enter in a field saves.
+    assert html.index('id="change-form-actions"') < html.index('id="group_form"')
+    assert "</form>" in html[html.index('id="change-form-actions"') : html.index('id="group_form"')]
+
+    names = re.findall(r'<select name="([^"]*action)"', html)
+    assert len(names) == 1
+    data = {names[0]: "mark_checked", "_selected_action": group.pk, "index": 0}
+    assert admin_client.post(url, data).status_code == 302
+    assert ran_on == ["Editors"]
+
+
+def test_edit_page_without_actions_has_no_action_bar(admin_client):
+    from django.contrib.auth.models import Group
+
+    group = Group.objects.create(name="Editors")
+    html = admin_client.get(f"/admin/auth/group/{group.pk}/change/").content.decode()
+    assert "change-form-actions" not in html
+
+
+@pytest.mark.skipif(django.VERSION < (6, 1), reason="_source_model arrived in Django 6.1")
+def test_popup_form_passes_on_the_page_that_opened_it(admin_client):
+    html = admin_client.get("/admin/auth/group/add/?_popup=1&_source_model=auth.user")
+    assert '<input type="hidden" name="_source_model" value="auth.user">' in html.content.decode()
